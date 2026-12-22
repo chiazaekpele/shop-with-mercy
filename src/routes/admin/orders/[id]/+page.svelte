@@ -51,6 +51,7 @@
 					<dt>Name</dt><dd>{o.customer_name}</dd>
 					<dt>Email</dt><dd><a href="mailto:{o.customer_email}">{o.customer_email}</a></dd>
 					<dt>Phone</dt><dd>{o.customer_phone}</dd>
+					<dt>Address</dt><dd class="address">{o.delivery_address ?? 'Not provided'}</dd>
 				</dl>
 			</section>
 
@@ -238,6 +239,7 @@
 	dd { margin: 0; }
 	a { color: var(--text-primary); }
 	.mono { font-family: monospace; font-size: 12px; }
+	.address { white-space: pre-line; }
 
 	.status-form { display: flex; flex-direction: column; gap: var(--space-sm); }
 

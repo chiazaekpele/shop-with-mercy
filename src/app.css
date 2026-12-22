@@ -275,6 +275,10 @@ p { max-width: var(--measure); }
   min-height: 44px;
 }
 
+textarea.input {
+  resize: vertical;
+}
+
 .input:focus {
   border-color: var(--input-focus);
   border-width: 2px;

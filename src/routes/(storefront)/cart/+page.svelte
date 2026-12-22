@@ -12,6 +12,7 @@
 
 	// Payment form state
 	let phone = $state('');
+	let deliveryAddress = $state('');
 	let paymentRef = $state('');
 	let receiptPublicId = $state<string | null>(null);
 	let receiptPreviewUrl = $state<string | null>(null);
@@ -25,6 +26,7 @@
 	const canProceed = $derived(
 		!!data.user &&
 		phone.trim().length >= 7 &&
+		deliveryAddress.trim().length >= 5 &&
 		paymentRef.trim().length > 0 &&
 		receiptPublicId !== null &&
 		!submitting &&
@@ -79,7 +81,8 @@
 					subtotal: total,
 					paymentRef: paymentRef.trim(),
 					receiptPublicId,
-					phone: phone.trim()
+					phone: phone.trim(),
+					deliveryAddress: deliveryAddress.trim()
 				})
 			});
 			const result = await res.json();
@@ -98,7 +101,7 @@
 			const receiptUrl = `https://res.cloudinary.com/${env.PUBLIC_CLOUDINARY_CLOUD_NAME}/image/upload/${receiptPublicId}`;
 
 			const msg = encodeURIComponent(
-				`Hi! My name is ${data.user!.full_name}. I just placed an order:\n\n${itemsList}\n\nTotal: ${formatNaira(verifiedTotal)}\nPayment ref: ${paymentRef.trim()}\nPhone: ${phone.trim()}\nReceipt: ${receiptUrl}\nOrder: ${result.orderNumber}`
+				`Hi! My name is ${data.user!.full_name}. I just placed an order:\n\n${itemsList}\n\nTotal: ${formatNaira(verifiedTotal)}\nPayment ref: ${paymentRef.trim()}\nPhone: ${phone.trim()}\nDelivery address: ${deliveryAddress.trim()}\nReceipt: ${receiptUrl}\nOrder: ${result.orderNumber}`
 			);
 
 			const whatsappUrl = `https://api.whatsapp.com/send?phone=${WHATSAPP}&text=${msg}`;
@@ -266,6 +269,19 @@
 									placeholder="e.g. 08012345678"
 									bind:value={phone}
 								/>
+							</div>
+
+							<div class="field">
+								<label for="delivery-address">Delivery address</label>
+								<textarea
+									id="delivery-address"
+									class="input"
+									rows="3"
+									placeholder="House number, street, area, city"
+									autocomplete="street-address"
+									maxlength="500"
+									bind:value={deliveryAddress}
+								></textarea>
 							</div>
 
 							<div class="field">

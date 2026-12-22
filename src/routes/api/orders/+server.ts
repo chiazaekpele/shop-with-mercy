@@ -5,6 +5,7 @@ const PHONE_RE = /^\+?[0-9]{7,15}$/;
 const MAX_ORDERS_PER_HOUR = 5;
 const MAX_ITEMS = 50;
 const MAX_QTY = 100;
+const MAX_ADDRESS_LENGTH = 500;
 
 export const POST: RequestHandler = async ({ request, locals }) => {
 	const session = await locals.safeGetSession();
@@ -13,7 +14,7 @@ export const POST: RequestHandler = async ({ request, locals }) => {
 	const body = await request.json().catch(() => null);
 	if (!body) return error(400, { message: 'Invalid request body' });
 
-	const { items, paymentRef, receiptPublicId, phone } = body;
+	const { items, paymentRef, receiptPublicId, phone, deliveryAddress } = body;
 
 	// ── Input validation ─────────────────────────────────────────────────────
 	if (!Array.isArray(items) || items.length === 0)
@@ -28,6 +29,10 @@ export const POST: RequestHandler = async ({ request, locals }) => {
 		return error(400, { message: 'Phone number is required' });
 	if (!PHONE_RE.test(phone.trim()))
 		return error(400, { message: 'Invalid phone number — use digits only, 7–15 characters' });
+	if (typeof deliveryAddress !== 'string' || deliveryAddress.trim().length < 5)
+		return error(400, { message: 'Delivery address is required' });
+	if (deliveryAddress.trim().length > MAX_ADDRESS_LENGTH)
+		return error(400, { message: 'Delivery address is too long' });
 
 	for (const i of items) {
 		if (!Number.isInteger(i.quantity) || i.quantity < 1 || i.quantity > MAX_QTY)
@@ -113,6 +118,7 @@ export const POST: RequestHandler = async ({ request, locals }) => {
 			customer_name: customerName,
 			customer_email: customerEmail,
 			customer_phone: phone.trim(),
+			delivery_address: deliveryAddress.trim(),
 			delivery_type: 'within_run',
 			status: 'pending',
 			subtotal: verifiedSubtotal,

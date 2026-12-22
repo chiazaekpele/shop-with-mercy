@@ -189,6 +189,7 @@ export interface Database {
 					customer_name: string;
 					customer_email: string;
 					customer_phone: string;
+					delivery_address: string | null;
 					delivery_type: 'within_run' | 'outside_run';
 					status: 'pending' | 'paid' | 'fulfilled' | 'delivered' | 'cancelled' | 'refunded';
 					subtotal: number;
@@ -204,6 +205,7 @@ export interface Database {
 					customer_name: string;
 					customer_email: string;
 					customer_phone: string;
+					delivery_address?: string | null;
 					delivery_type: 'within_run' | 'outside_run';
 					status?: 'pending' | 'paid' | 'fulfilled' | 'delivered' | 'cancelled' | 'refunded';
 					subtotal: number;
@@ -219,6 +221,7 @@ export interface Database {
 					customer_name?: string;
 					customer_email?: string;
 					customer_phone?: string;
+					delivery_address?: string | null;
 					delivery_type?: 'within_run' | 'outside_run';
 					status?: 'pending' | 'paid' | 'fulfilled' | 'delivered' | 'cancelled' | 'refunded';
 					subtotal?: number;
