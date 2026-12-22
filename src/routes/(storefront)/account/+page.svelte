@@ -266,12 +266,12 @@
 		text-transform: capitalize;
 	}
 
-	.status-pending  { background: rgba(188,108,37,0.12); color: var(--color-copperwood); }
+	.status-pending  { background: rgba(188,108,37,0.12); color: var(--text-accent); }
 	.status-paid     { background: rgba(96,108,56,0.12);  color: var(--color-olive-leaf); }
 	.status-fulfilled{ background: rgba(96,108,56,0.12);  color: var(--color-olive-leaf); }
 	.status-delivered{ background: rgba(96,108,56,0.18);  color: var(--color-olive-leaf); }
 	.status-cancelled{ background: rgba(120,120,120,0.12);color: var(--text-secondary); }
-	.status-refunded { background: rgba(188,108,37,0.12); color: var(--color-copperwood); }
+	.status-refunded { background: rgba(188,108,37,0.12); color: var(--text-accent); }
 
 	/* Order items */
 	.order-items {

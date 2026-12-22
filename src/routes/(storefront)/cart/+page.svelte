@@ -107,7 +107,7 @@
 			const whatsappUrl = `https://api.whatsapp.com/send?phone=${WHATSAPP}&text=${msg}`;
 			successOrder = { orderNumber: result.orderNumber, whatsappUrl };
 			cart.clear();
-			track('order_placed', { meta: { total: verifiedTotal, item_count: snapshot.length } });
+			track('purchase', { order_id: result.orderId, meta: { total: verifiedTotal, item_count: snapshot.length } });
 		} catch (err) {
 			orderError = err instanceof Error ? err.message : 'Something went wrong. Please try again.';
 			submitting = false;
@@ -512,7 +512,7 @@
 		line-height: var(--leading-tight);
 	}
 
-	.item-name:hover { color: var(--color-copperwood); }
+	.item-name:hover { color: var(--text-accent); }
 
 	.item-meta {
 		font-size: var(--text-small);
@@ -532,7 +532,7 @@
 		transition: color var(--transition-fast);
 	}
 
-	.remove-btn:hover { color: var(--color-copperwood); }
+	.remove-btn:hover { color: var(--text-accent); }
 	.remove-btn:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
 
 	.item-bottom {
@@ -722,7 +722,7 @@
 	.mono { font-family: monospace; letter-spacing: 0.06em; font-size: var(--text-body); }
 
 	.amount-row { padding-top: var(--space-sm); border-top: 1px solid var(--border-color); }
-	.amount { font-size: var(--text-h3); font-weight: 700; color: var(--color-copperwood); }
+	.amount { font-size: var(--text-h3); font-weight: 700; color: var(--text-accent); }
 
 	.copy-btn {
 		flex-shrink: 0;
@@ -761,7 +761,7 @@
 
 	.field-error {
 		font-size: var(--text-micro);
-		color: var(--color-copperwood);
+		color: var(--text-accent);
 		max-width: none;
 	}
 
@@ -825,7 +825,7 @@
 	/* Alerts */
 	.alert-error {
 		background: rgba(188, 108, 37, 0.10);
-		color: var(--color-copperwood);
+		color: var(--text-accent);
 		border: 1px solid rgba(188, 108, 37, 0.30);
 		border-radius: var(--radius-sm);
 		padding: var(--space-sm) var(--space-md);

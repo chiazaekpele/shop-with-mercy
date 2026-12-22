@@ -39,7 +39,7 @@
 		/>
 	</div>
 	<div class="hero-overlay">
-		<p class="hero-wordmark">Shop With Mercy</p>
+		<h1 class="hero-wordmark">Shop With Mercy</h1>
 		<p class="hero-sub">Casual women's clothing for everyday life.</p>
 		<a href="/shop" class="btn btn-primary">Shop the Collection</a>
 	</div>
@@ -102,7 +102,7 @@
 						<path d="M11 12l1 1l2 -2" />
 					</svg>
 				</span>
-				<span>WhatsApp support</span>
+				<a href="https://wa.me/2349049435149" target="_blank" rel="noopener noreferrer">WhatsApp support</a>
 			</li>
 			<li class="usp-item">
 				<span class="usp-icon" aria-hidden="true">
@@ -256,7 +256,7 @@
 	}
 
 	.see-all:hover {
-		color: var(--color-copperwood);
+		color: var(--text-accent);
 	}
 
 	/* Pinterest masonry via CSS columns */
@@ -323,6 +323,12 @@
 		gap: var(--space-sm);
 		font-size: var(--text-small);
 		color: var(--text-secondary);
+	}
+
+	.usp-item a {
+		color: inherit;
+		text-decoration: underline;
+		text-underline-offset: 3px;
 	}
 
 	.usp-icon {

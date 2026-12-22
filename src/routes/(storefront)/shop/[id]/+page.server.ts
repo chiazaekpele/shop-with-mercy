@@ -1,4 +1,5 @@
 import { error } from '@sveltejs/kit';
+import { CARD_PRODUCT_SELECT, toCardProduct, type CardProductRow } from '$lib/product-card';
 import type { PageServerLoad } from './$types';
 
 const SIZE_ORDER = ['XS', 'S', 'M', 'L', 'XL', 'XXL', '2XL', '3XL'];
@@ -88,6 +89,8 @@ export const load: PageServerLoad = async ({ locals, params }) => {
 			? Math.round((reviews.reduce((s, r) => s + r.rating, 0) / reviews.length) * 10) / 10
 			: null;
 
+	const relatedProducts = await loadRelated(locals.supabase, raw.id, raw.category?.id ?? null);
+
 	let wishlistedVariantIds: string[] = [];
 	if (session?.user) {
 		const variantIds = colours.flatMap((c) => c.variants.map((v) => v.id));
@@ -114,7 +117,44 @@ export const load: PageServerLoad = async ({ locals, params }) => {
 		reviews,
 		avgRating,
 		reviewCount: reviews.length,
+		relatedProducts,
 		wishlistedVariantIds,
 		user: session?.user ? { id: session.user.id } : null
 	};
 };
+
+const RELATED_LIMIT = 4;
+
+/** Same-category pieces first, topped up with the newest arrivals; sold-out pieces go last. */
+async function loadRelated(
+	supabase: App.Locals['supabase'],
+	productId: string,
+	categoryId: string | null
+) {
+	const query = (categoryOnly: boolean) => {
+		let q = supabase
+			.from('products')
+			.select(CARD_PRODUCT_SELECT)
+			.eq('published', true)
+			.neq('id', productId)
+			.order('created_at', { ascending: false })
+			.limit(RELATED_LIMIT * 2);
+		if (categoryOnly && categoryId) q = q.eq('category_id', categoryId);
+		return q as unknown as Promise<QueryResult<CardProductRow[]>>;
+	};
+
+	const [sameCategory, newest] = await Promise.all([
+		categoryId ? query(true) : Promise.resolve({ data: [], error: null }),
+		query(false)
+	]);
+
+	const seen = new Set<string>();
+	const cards = [...(sameCategory.data ?? []), ...(newest.data ?? [])]
+		.filter((p) => !seen.has(p.id) && seen.add(p.id))
+		.map(toCardProduct);
+
+	return [...cards.filter((c) => c.totalStock > 0), ...cards.filter((c) => c.totalStock <= 0)].slice(
+		0,
+		RELATED_LIMIT
+	);
+}

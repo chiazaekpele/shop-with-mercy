@@ -57,7 +57,7 @@
 	}
 
 	.auth-logo:hover {
-		color: var(--color-copperwood);
+		color: var(--text-accent);
 	}
 
 	.auth-footer {

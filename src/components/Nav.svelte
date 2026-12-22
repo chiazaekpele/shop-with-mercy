@@ -571,7 +571,7 @@
 		max-height: 85dvh;
 		overflow-y: auto;
 		box-shadow: 0 24px 64px rgba(0,0,0,0.25);
-		animation: modal-in 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+		animation: modal-in 0.22s cubic-bezier(0.16, 1, 0.3, 1);
 	}
 
 	@keyframes modal-in {

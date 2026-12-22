@@ -94,7 +94,7 @@
 
 	.alert-error {
 		background: rgba(188, 108, 37, 0.10);
-		color: var(--color-copperwood);
+		color: var(--text-accent);
 		border: 1px solid rgba(188, 108, 37, 0.30);
 		border-radius: var(--radius-sm);
 		padding: var(--space-sm) var(--space-md);
@@ -128,7 +128,7 @@
 		transition: color var(--transition-fast);
 	}
 
-	.subtle-link:hover { color: var(--color-copperwood); }
+	.subtle-link:hover { color: var(--text-accent); }
 
 	.pw-wrap { position: relative; }
 

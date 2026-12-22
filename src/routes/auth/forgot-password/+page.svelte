@@ -64,7 +64,7 @@
 
 	.alert-error {
 		background: rgba(188, 108, 37, 0.10);
-		color: var(--color-copperwood);
+		color: var(--text-accent);
 		border: 1px solid rgba(188, 108, 37, 0.30);
 		border-radius: var(--radius-sm);
 		padding: var(--space-sm) var(--space-md);

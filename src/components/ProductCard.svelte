@@ -161,7 +161,7 @@
 
 	.wishlist-btn:hover {
 		background: var(--color-cornsilk);
-		color: var(--color-copperwood);
+		color: var(--text-accent);
 	}
 
 	.wishlist-btn:focus-visible {
@@ -189,7 +189,7 @@
 	}
 
 	.card-name:hover {
-		color: var(--color-copperwood);
+		color: var(--text-accent);
 	}
 
 	.card-name:focus-visible {

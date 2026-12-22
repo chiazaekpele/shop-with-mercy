@@ -254,7 +254,7 @@
 		overflow: hidden;
 	}
 
-	.item-name:hover { color: var(--color-copperwood); }
+	.item-name:hover { color: var(--text-accent); }
 
 	.item-meta {
 		font-size: var(--text-micro);
@@ -328,7 +328,7 @@
 		transition: color var(--transition-fast);
 	}
 
-	.remove-btn:hover { color: var(--color-copperwood); }
+	.remove-btn:hover { color: var(--text-accent); }
 
 	.remove-btn:focus-visible {
 		outline: 2px solid var(--focus-ring);

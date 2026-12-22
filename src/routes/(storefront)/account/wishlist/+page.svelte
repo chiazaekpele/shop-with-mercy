@@ -224,7 +224,7 @@
 		color: var(--text-primary);
 	}
 
-	.price-sale { color: var(--color-copperwood); }
+	.price-sale { color: var(--text-accent); }
 
 	.price-orig {
 		font-size: var(--text-micro);
@@ -258,5 +258,5 @@
 		transition: color var(--transition-fast);
 	}
 
-	.btn-remove:hover { color: var(--color-copperwood); }
+	.btn-remove:hover { color: var(--text-accent); }
 </style>

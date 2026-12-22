@@ -4,6 +4,7 @@
 	import { cdnUrl, cdnSrcset, HERO_SIZES } from '$lib/cloudinary';
 	import { cart } from '$lib/cart.svelte';
 	import { track } from '$lib/track';
+	import ProductCard from '$components/ProductCard.svelte';
 	import type { PageData } from './$types';
 
 	let { data }: { data: PageData } = $props();
@@ -16,32 +17,42 @@
 	let wishlistedIds = $state<Set<string>>(new Set(data.wishlistedVariantIds ?? []));
 	let wishlistLoading = $state(false);
 
-	const isWishlisted = $derived(variant ? wishlistedIds.has(variant.id) : false);
+	const colour = $derived(data.colours[selectedColourIdx]);
+	const currentImage = $derived(colour?.images[selectedImageIdx] ?? null);
+	const variant = $derived(
+		selectedSize ? (colour?.variants.find((v) => v.size === selectedSize) ?? null) : null
+	);
+	// Without a size picked, the wishlist acts on the colour: it saves an in-stock
+	// size of it, and shows as saved if any size of it already is.
+	const wishlistTarget = $derived(
+		variant ??
+			colour?.variants.find((v) => wishlistedIds.has(v.id)) ??
+			colour?.variants.find((v) => v.stock_quantity > 0) ??
+			colour?.variants[0] ??
+			null
+	);
+	const isWishlisted = $derived(wishlistTarget ? wishlistedIds.has(wishlistTarget.id) : false);
 
 	async function handleWishlist() {
-		if (!variant) return;
-		if (!data.user) { window.location.href = '/auth/sign-in'; return; }
+		if (!wishlistTarget) return;
+		if (!data.user) { window.location.href = `/auth/sign-in?next=/shop/${data.product.id}`; return; }
+		const targetId = wishlistTarget.id;
 		wishlistLoading = true;
 		try {
 			const res = await fetch('/api/wishlist', {
 				method: 'POST',
 				headers: { 'Content-Type': 'application/json' },
-				body: JSON.stringify({ variant_id: variant.id })
+				body: JSON.stringify({ variant_id: targetId })
 			});
 			const json = await res.json();
-			if (json.action === 'added') wishlistedIds.add(variant.id);
-			else wishlistedIds.delete(variant.id);
+			if (json.action === 'added') wishlistedIds.add(targetId);
+			else wishlistedIds.delete(targetId);
 			wishlistedIds = new Set(wishlistedIds);
 		} finally {
 			wishlistLoading = false;
 		}
 	}
 
-	const colour = $derived(data.colours[selectedColourIdx]);
-	const currentImage = $derived(colour?.images[selectedImageIdx] ?? null);
-	const variant = $derived(
-		selectedSize ? (colour?.variants.find((v) => v.size === selectedSize) ?? null) : null
-	);
 	const canAddToCart = $derived(variant !== null && variant.stock_quantity > 0);
 	const totalStock = $derived(
 		data.colours.reduce(
@@ -283,13 +294,13 @@
 					class="btn btn-outline wishlist-btn"
 					class:wishlisted={isWishlisted}
 					aria-label={isWishlisted ? 'Remove from wishlist' : 'Save to wishlist'}
-					disabled={!selectedSize || wishlistLoading}
+					disabled={!wishlistTarget || wishlistLoading}
 					onclick={handleWishlist}
 				>
 					<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill={isWishlisted ? 'currentColor' : 'none'} stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 						<path d="M19.5 12.572l-7.5 7.428l-7.5 -7.428a5 5 0 1 1 7.5 -6.566a5 5 0 1 1 7.5 6.572" />
 					</svg>
-					{isWishlisted ? 'Saved' : !selectedSize ? 'Select size first' : 'Wishlist'}
+					{isWishlisted ? 'Saved' : 'Save to wishlist'}
 				</button>
 			</div>
 
@@ -355,6 +366,17 @@
 			</ul>
 		</section>
 	{/if}
+
+	{#if data.relatedProducts.length > 0}
+		<section class="related-section" aria-labelledby="related-heading">
+			<h2 id="related-heading" class="related-heading">You might also like</h2>
+			<ul class="related-grid" role="list">
+				{#each data.relatedProducts as product (product.id)}
+					<li><ProductCard {...product} /></li>
+				{/each}
+			</ul>
+		</section>
+	{/if}
 </div>
 
 <style>
@@ -383,7 +405,7 @@
 	}
 
 	.breadcrumb a:hover {
-		color: var(--color-copperwood);
+		color: var(--text-accent);
 	}
 
 	/* Product layout */
@@ -595,7 +617,7 @@
 
 	.swatch-active {
 		border-color: var(--color-copperwood);
-		color: var(--color-copperwood);
+		color: var(--text-accent);
 	}
 
 	.swatch:focus-visible {
@@ -673,7 +695,7 @@
 	}
 
 	.wishlist-btn.wishlisted {
-		color: var(--color-copperwood);
+		color: var(--text-accent);
 		border-color: var(--color-copperwood);
 	}
 
@@ -689,7 +711,7 @@
 	}
 
 	.whatsapp-link:hover {
-		color: var(--color-copperwood);
+		color: var(--text-accent);
 	}
 
 	/* Description */
@@ -707,6 +729,31 @@
 	.reviews-section {
 		border-top: 1px solid var(--border-color);
 		padding-top: var(--space-xl);
+	}
+
+	.related-section {
+		border-top: 1px solid var(--border-color);
+		padding-top: var(--space-xl);
+		margin-top: var(--space-2xl);
+	}
+
+	.related-heading {
+		font-size: var(--text-h2);
+		margin-bottom: var(--space-lg);
+	}
+
+	.related-grid {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 10px;
+		list-style: none;
+	}
+
+	@media (min-width: 900px) {
+		.related-grid {
+			grid-template-columns: repeat(4, minmax(0, 1fr));
+			gap: 14px;
+		}
 	}
 
 	.reviews-heading {

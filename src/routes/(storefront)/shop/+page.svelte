@@ -235,6 +235,18 @@
 		display: none;
 	}
 
+	/* On phones the chips get their own full-bleed row so they scroll past the
+	   screen edge instead of being squeezed under the sort control. */
+	@media (max-width: 640px) {
+		.filter-scroll {
+			flex: 1 1 100%;
+			min-width: 0;
+			margin-inline: calc(-1 * var(--page-gutter-mobile));
+			padding-inline: var(--page-gutter-mobile);
+			scroll-padding-inline: var(--page-gutter-mobile);
+		}
+	}
+
 	.chip-group {
 		display: flex;
 		align-items: center;
@@ -368,7 +380,7 @@
 	}
 
 	.filter-tag-clear {
-		color: var(--color-copperwood);
+		color: var(--text-accent);
 		border-color: var(--color-copperwood);
 	}
 

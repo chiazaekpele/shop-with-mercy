@@ -158,7 +158,7 @@
 	}
 
 	a {
-		color: var(--color-copperwood);
+		color: var(--text-accent);
 		text-decoration: underline;
 	}
 

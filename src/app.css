@@ -15,13 +15,13 @@
   --color-olive-leaf:   #606c38;
   --color-sunlit-clay:  #dda15e;
   --color-copperwood:   #bc6c25;
+  --color-copperwood-deep: #9a5419; /* copperwood darkened to pass AA as text on cornsilk */
 
   /* Derived tones */
   --color-cornsilk-dark:        #f0e9cc; /* card bg in light mode */
   --color-black-forest-nav:     #283618; /* nav always dark */
   --color-black-forest-dark-bg: #1a2410; /* dark mode nav depth */
   --color-black-forest-card:    #354020; /* dark mode card bg */
-  --color-sold-out-bg:          rgba(96, 108, 56, 0.20);
 
   /* ── Light mode semantic tokens (default) ─────────────── */
   --bg-page:           var(--color-cornsilk);
@@ -31,7 +31,8 @@
   --text-secondary:    var(--color-olive-leaf);
   --text-nav:          var(--color-cornsilk);
   --text-wordmark:     var(--color-cornsilk);
-  --text-price-sale:   var(--color-copperwood);
+  --text-accent:       var(--color-copperwood-deep);
+  --text-price-sale:   var(--text-accent);
   --text-price-strike: var(--color-olive-leaf);
   --btn-primary-bg:    var(--color-black-forest);
   --btn-primary-text:  var(--color-cornsilk);
@@ -40,8 +41,8 @@
   --btn-outline-text:   var(--color-black-forest);
   --badge-sale-bg:     var(--color-sunlit-clay);
   --badge-sale-text:   var(--color-black-forest);
-  --badge-sold-out-bg: var(--color-sold-out-bg);
-  --badge-sold-out-text: var(--color-olive-leaf);
+  --badge-sold-out-bg: var(--color-cornsilk-dark);
+  --badge-sold-out-text: #4a5528;
   --input-border:      var(--color-olive-leaf);
   --input-focus:       var(--color-copperwood);
   --focus-ring:        var(--color-copperwood);
@@ -62,7 +63,7 @@
   --text-h3:      16px;
   --text-body:    15px;
   --text-small:   13px;
-  --text-micro:   11px;
+  --text-micro:   12px;
 
   --leading-tight:  1.3;
   --leading-normal: 1.6;
@@ -103,7 +104,8 @@
   --text-secondary:    var(--color-sunlit-clay);
   --text-nav:          var(--color-cornsilk);
   --text-wordmark:     var(--color-cornsilk);
-  --text-price-sale:   var(--color-copperwood);
+  --text-accent:       #e89a5c;
+  --text-price-sale:   var(--text-accent);
   --text-price-strike: var(--color-sunlit-clay);
   --btn-primary-bg:    var(--color-cornsilk);
   --btn-primary-text:  var(--color-black-forest);
@@ -112,7 +114,7 @@
   --btn-outline-text:   var(--color-cornsilk);
   --badge-sale-bg:     var(--color-copperwood);
   --badge-sale-text:   var(--color-cornsilk);
-  --badge-sold-out-bg: rgba(96, 108, 56, 0.30);
+  --badge-sold-out-bg: var(--color-black-forest-card);
   --badge-sold-out-text: var(--color-sunlit-clay);
   --input-border:      var(--color-sunlit-clay);
   --input-focus:       var(--color-sunlit-clay);
@@ -257,7 +259,7 @@ p { max-width: var(--measure); }
 }
 
 .btn-ghost:hover {
-  color: var(--color-copperwood);
+  color: var(--text-accent);
 }
 
 /* ── Form inputs ──────────────────────────────────────────── */

@@ -1,4 +1,5 @@
 import { error } from '@sveltejs/kit';
+import { toCardProduct } from '$lib/product-card';
 import type { PageServerLoad } from './$types';
 
 const SIZE_ORDER = ['XS', 'S', 'M', 'L', 'XL', 'XXL', '2XL', '3XL'];
@@ -116,24 +117,7 @@ export const load: PageServerLoad = async ({ locals, url }) => {
 		)
 	]);
 
-	// Map to card data
-	const cards = filtered.map((p) => {
-		const colours = [...p.product_colours].sort((a, b) => a.sort_order - b.sort_order);
-		const first = colours[0];
-		const images = first ? [...first.product_images].sort((a, b) => a.sort_order - b.sort_order) : [];
-		const totalStock = p.product_colours
-			.flatMap((c) => c.product_variants)
-			.reduce((sum, v) => sum + Number(v.stock_quantity), 0);
-
-		return {
-			id: p.id,
-			name: p.name,
-			price: p.price,
-			salePrice: p.sale_price,
-			coverPublicId: images[0]?.cloudinary_public_id ?? null,
-			totalStock
-		};
-	});
+	const cards = filtered.map(toCardProduct);
 
 	return {
 		products: cards,
