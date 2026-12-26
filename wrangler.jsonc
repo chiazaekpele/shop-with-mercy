@@ -9,5 +9,11 @@
 		"binding": "ASSETS",
 		"directory": ".svelte-kit/cloudflare"
 	},
+	// Keep the *.workers.dev URL alongside the custom domains for testing
+	"workers_dev": true,
+	"routes": [
+		{ "pattern": "shopwithmercywears.com", "custom_domain": true },
+		{ "pattern": "www.shopwithmercywears.com", "custom_domain": true }
+	],
 	"observability": { "enabled": true }
 }

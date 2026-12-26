@@ -1,5 +1,5 @@
 import { createSupabaseServerClient, createSupabaseServiceClient } from '$lib/supabase';
-import type { Handle } from '@sveltejs/kit';
+import { redirect, type Handle } from '@sveltejs/kit';
 
 const SECURITY_HEADERS = {
 	'X-Content-Type-Options': 'nosniff',
@@ -8,6 +8,12 @@ const SECURITY_HEADERS = {
 };
 
 export const handle: Handle = async ({ event, resolve }) => {
+	if (event.url.hostname.startsWith('www.')) {
+		const url = new URL(event.url);
+		url.hostname = url.hostname.slice(4);
+		redirect(301, url);
+	}
+
 	event.locals.supabase = createSupabaseServerClient(event.fetch, event.cookies);
 	event.locals.supabaseAdmin = createSupabaseServiceClient(event.fetch);
 
