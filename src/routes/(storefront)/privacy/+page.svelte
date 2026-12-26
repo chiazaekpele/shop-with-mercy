@@ -67,8 +67,8 @@
 				<a href="https://cloudinary.com/privacy" target="_blank" rel="noopener noreferrer">Cloudinary Privacy Policy</a>
 			</li>
 			<li>
-				<strong>Netlify</strong> — hosts this website.
-				<a href="https://www.netlify.com/privacy/" target="_blank" rel="noopener noreferrer">Netlify Privacy Policy</a>
+				<strong>Cloudflare</strong> — hosts this website.
+				<a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener noreferrer">Cloudflare Privacy Policy</a>
 			</li>
 		</ul>
 	</section>

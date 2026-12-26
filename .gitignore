@@ -26,3 +26,4 @@ vite.config.ts.timestamp-*
 
 # Impeccable: per-machine hook consent
 .impeccable/config.local.json
+.dev.vars*

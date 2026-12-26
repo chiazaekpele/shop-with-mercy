@@ -10,8 +10,8 @@ Built as a portfolio project — the full planning documentation is in [`/docs`]
 
 | Layer | Technology |
 |---|---|
-| Framework | [SvelteKit](https://svelte.dev) with `@sveltejs/adapter-netlify` |
-| Hosting | [Netlify](https://netlify.com) — auto-deploy from `main` |
+| Framework | [SvelteKit](https://svelte.dev) with `@sveltejs/adapter-cloudflare` |
+| Hosting | [Cloudflare Workers](https://developers.cloudflare.com/workers/) — deployed by GitHub Actions on push to `main` |
 | Database / Auth | [Supabase](https://supabase.com) (PostgreSQL + Supabase Auth + RLS) |
 | Images | [Cloudinary](https://cloudinary.com) — `cloud: derhxxq6s` |
 | Email | [Resend](https://resend.com) — transactional email |
@@ -76,7 +76,7 @@ Copy the example file and fill in values from the services below:
 cp .env.local.example .env.local
 ```
 
-Values are in the Netlify dashboard (Environment variables) and the respective service dashboards. **Never commit `.env.local`.**
+Values are in the Cloudflare dashboard (Workers → shop-with-mercy → Settings → Variables and Secrets) and the respective service dashboards. **Never commit `.env.local`.**
 
 ### 3. Apply the database migration
 
@@ -102,7 +102,7 @@ npm run dev
 
 ## Environment Variables
 
-All values are set in Netlify. For local dev, add to `.env.local`.
+All values are set as secrets on the `shop-with-mercy` Worker (`npx wrangler secret put NAME`). For local dev, add to `.env.local`.
 
 | Variable | Description | Secret? |
 |---|---|---|
@@ -122,11 +122,18 @@ All values are set in Netlify. For local dev, add to `.env.local`.
 
 ## Build & Deploy
 
-Netlify auto-deploys on push to `main`. To build locally:
+`.github/workflows/deploy.yml` builds and deploys on every push to `main`:
+
+- `shop-with-mercy` — the site (config in `wrangler.jsonc`)
+- `shop-with-mercy-weekly-digest` — Monday 07:00 UTC admin email (`workers/weekly-digest/`). It needs its own secrets: `PUBLIC_SUPABASE_URL`, `SUPABASE_SECRET_KEY`, `RESEND_API_KEY`, `ADMIN_EMAIL`.
+
+The workflow needs two repository secrets: `CLOUDFLARE_API_TOKEN` (Workers edit permission) and `CLOUDFLARE_ACCOUNT_ID`.
+
+To build and run the production Worker locally:
 
 ```bash
 npm run build
-npm run preview
+npx wrangler dev
 ```
 
 ---

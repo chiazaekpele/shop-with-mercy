@@ -1,0 +1,9 @@
+{
+	"$schema": "../../node_modules/wrangler/config-schema.json",
+	"name": "shop-with-mercy-weekly-digest",
+	"main": "index.js",
+	"compatibility_date": "2026-12-01",
+	// Mondays 07:00 UTC
+	"triggers": { "crons": ["0 7 * * 1"] },
+	"observability": { "enabled": true }
+}

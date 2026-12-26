@@ -12,20 +12,19 @@
 		"check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch"
 	},
 	"devDependencies": {
-		"@sveltejs/adapter-auto": "^7.0.1",
+		"@sveltejs/adapter-cloudflare": "^7.2.10",
 		"@sveltejs/kit": "^2.63.0",
 		"@sveltejs/vite-plugin-svelte": "^7.1.2",
 		"@types/node": "^25.9.2",
-		"esbuild": "^0.28.1",
 		"svelte": "^5.56.1",
 		"svelte-check": "^4.6.0",
 		"typescript": "^6.0.3",
-		"vite": "^8.0.16"
+		"vite": "^8.0.16",
+		"wrangler": "^4.177.0"
 	},
 	"dependencies": {
 		"@supabase/ssr": "^0.12.0",
 		"@supabase/supabase-js": "^2.108.1",
-		"@sveltejs/adapter-netlify": "^6.0.4",
 		"chart.js": "^4.5.1"
 	}
 }

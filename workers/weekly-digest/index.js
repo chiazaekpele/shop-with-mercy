@@ -1,28 +1,11 @@
 /**
- * Weekly admin digest — runs every Monday at 07:00 UTC.
- * Required env vars: SUPABASE_URL (same as PUBLIC_SUPABASE_URL), SUPABASE_SECRET_KEY,
- *                    RESEND_API_KEY, ADMIN_EMAIL.
- * If any required var is missing the function exits silently (so deploy doesn't break
- * before credentials are set).
+ * Weekly admin digest — Cloudflare cron worker, Mondays 07:00 UTC (see wrangler.jsonc).
+ * Required secrets: PUBLIC_SUPABASE_URL, SUPABASE_SECRET_KEY, RESEND_API_KEY, ADMIN_EMAIL.
+ * If any is missing the run is skipped, so deploying before the secrets are set is harmless.
  */
-
-export const config = { schedule: '0 7 * * 1' };
 
 const WEEK_MS = 7 * 24 * 60 * 60 * 1000;
 const PAID = ['paid', 'fulfilled', 'delivered'];
-
-async function sbFetch(url, serviceKey, query) {
-	const params = new URLSearchParams(query);
-	const res = await fetch(`${url}/rest/v1/${params.toString() ? '?' + params : ''}`, {
-		headers: {
-			apikey:        serviceKey,
-			Authorization: `Bearer ${serviceKey}`,
-			'Content-Type': 'application/json'
-		}
-	});
-	if (!res.ok) throw new Error(`Supabase REST ${res.status}: ${await res.text()}`);
-	return res.json();
-}
 
 async function sbSelect(baseUrl, serviceKey, table, select, filters = {}) {
 	const url = `${baseUrl}/rest/v1/${table}`;
@@ -46,11 +29,17 @@ function fmtNaira(n) {
 	return `₦${Number(n).toLocaleString('en-NG')}`;
 }
 
-export default async function handler() {
-	const SUPABASE_URL   = process.env.PUBLIC_SUPABASE_URL ?? process.env.SUPABASE_URL;
-	const SERVICE_KEY    = process.env.SUPABASE_SECRET_KEY;
-	const RESEND_KEY     = process.env.RESEND_API_KEY;
-	const ADMIN_EMAIL    = process.env.ADMIN_EMAIL;
+export default {
+	async scheduled(_controller, env, ctx) {
+		ctx.waitUntil(sendDigest(env));
+	}
+};
+
+async function sendDigest(env) {
+	const SUPABASE_URL   = env.PUBLIC_SUPABASE_URL;
+	const SERVICE_KEY    = env.SUPABASE_SECRET_KEY;
+	const RESEND_KEY     = env.RESEND_API_KEY;
+	const ADMIN_EMAIL    = env.ADMIN_EMAIL;
 
 	if (!SUPABASE_URL || !SERVICE_KEY || !RESEND_KEY || !ADMIN_EMAIL) {
 		console.log('[weekly-digest] Missing env vars — skipping');
