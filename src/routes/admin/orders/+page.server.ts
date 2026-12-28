@@ -19,7 +19,7 @@ export const load: PageServerLoad = async ({ locals, url }) => {
 
 	let query = locals.supabaseAdmin
 		.from('orders')
-		.select('id, order_number, customer_name, customer_email, customer_phone, status, subtotal, delivery_type, created_at, order_items(product_name, colour_name, size, quantity)')
+		.select('id, order_number, customer_name, customer_email, customer_phone, delivery_address, status, subtotal, delivery_type, created_at, order_items(product_name, colour_name, size, quantity)')
 		.order('created_at', { ascending: false });
 
 	if (status !== 'all') query = query.eq('status', status as any);

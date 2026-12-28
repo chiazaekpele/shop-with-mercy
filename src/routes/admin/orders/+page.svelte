@@ -42,6 +42,7 @@
 		for (const o of data.orders) {
 			lines.push(`Order #${o.order_number} — ${formatDate(o.created_at)}`);
 			lines.push(`${o.customer_name} | ${o.customer_phone ?? '—'}`);
+			lines.push(`Address: ${o.delivery_address ?? 'Not provided'}`);
 			lines.push(`Status: ${STATUS_LABELS[o.status] ?? o.status} | Total: ${formatNaira(Number(o.subtotal))}`);
 			if (Array.isArray(o.order_items) && o.order_items.length > 0) {
 				for (const item of o.order_items as any[]) {
